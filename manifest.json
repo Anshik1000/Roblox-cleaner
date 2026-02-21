@@ -1,16 +1,17 @@
 {
   "manifest_version": 3,
-  "name": "Website Modifier",
+  "name": "Roblox Home Cleaner",
   "version": "1.0",
-  "description": "Modifies website content.",
-  "icons": {
-    "128": "icon.png"
+  "description": "Toggle Recommended For You section.",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html"
   },
   "content_scripts": [
     {
-      "matches": ["https://roblox.com/home"],
-      "js": ["content.js"]
+      "matches": ["https://*.roblox.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
     }
-  ],
-  "permissions": []
+  ]
 }
